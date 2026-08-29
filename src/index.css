@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Sora", system-ui, -apple-system, sans-serif;
+  --font-serif: "Sora", system-ui, -apple-system, sans-serif;
+  --font-sora: "Sora", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-parchment: #F5F2ED;
+  --color-parchment-light: #FAF8F5;
+  --color-parchment-warm: #E8E4DF;
+  --color-parchment-dark: #DDD7CE;
+  --color-luxury-black: #141414;
+  --color-luxury-card: #1C1C1C;
+  --color-luxury-gold: #A68A56;
+  --color-luxury-gold-light: #C2A977;
+  --color-luxury-gold-dark: #876E3F;
+  --color-border-luxury: #E5DFD5;
+  --color-border-dark-luxury: #2A2A2A;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    color: #141414;
+    background-color: #F5F2ED;
+    background-image: radial-gradient(rgba(166, 138, 86, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+    background-position: -19px -19px;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-serif, .font-heading, .font-serif-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+.f-display {
+  font-family: var(--font-heading);
+}
+
+.f-body {
+  font-family: var(--font-sans);
+}
+
+.f-mono {
+  font-family: var(--font-mono);
+}
+
+/* Editorial hairline rules and stitch motifs for Luxury / Prestige */
+.stitch-line {
+  border-bottom: 1px dashed #A68A56;
+}
+
+.vertical-rule {
+  border-left: 1px solid #A68A56;
+}
+
+.portrait-frame {
+  border: 1px solid #141414;
+  padding: 12px;
+  position: relative;
+}
+
+.portrait-frame::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border: 1px dashed #A68A56;
+  pointer-events: none;
+}
+
+/* Custom smooth horizontal marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar for subtle editorial luxury feel */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #E8E4DF;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8D0C3;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A68A56;
+}
